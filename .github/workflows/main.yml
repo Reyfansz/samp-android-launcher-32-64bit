@@ -57,6 +57,11 @@ jobs:
                   if ns != s:
                       open(p, 'w').write(ns)
                       print('fixed', p)
+          kb = 'app/src/main/cpp/multiplayer/gui/samp_widgets/keyboard.cpp'
+          data = open(kb, 'rb').read().decode('cp1251')
+          mp = str.maketrans("йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ", "qwertyuiop[]asdfghjkl;'zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:\"ZXCVBNM<>")
+          open(kb, 'w', encoding='utf-8').write(data.translate(mp))
+          print('keyboard converted to english')
           PY
 
       - name: Build Debug APK
