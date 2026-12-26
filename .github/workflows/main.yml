@@ -58,8 +58,13 @@ jobs:
                       open(p, 'w').write(ns)
                       print('fixed', p)
           kb = 'app/src/main/cpp/multiplayer/gui/samp_widgets/keyboard.cpp'
-          data = open(kb, 'rb').read().decode('cp1251')
-          mp = str.maketrans("йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ", "qwertyuiop[]asdfghjkl;'zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:\"ZXCVBNM<>")
+          data = open(kb, encoding='utf-8', errors='ignore').read()
+          rus = "йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ"
+          eng = "qwertyuiop[]asdfghjkl;'zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:\"ZXCVBNM<>"
+          mp = {}
+          for r, e in zip(rus, eng):
+              mp[ord(r)] = e
+              mp[r.encode('cp1251')[0]] = e
           open(kb, 'w', encoding='utf-8').write(data.translate(mp))
           print('keyboard converted to english')
           PY
