@@ -25,7 +25,7 @@ jobs:
         run: |
           python3 - << 'PY'
           import os, re
-          root = 'app/src/main/cpp'
+          root = 'app/src/main/cpp/multiplayer'
           by_path = {}
           by_name = {}
           for dp, _, files in os.walk(root):
